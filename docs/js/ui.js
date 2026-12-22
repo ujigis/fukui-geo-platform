@@ -71,6 +71,7 @@ export function showDetail(ds, props, close, geometry) {
     h('button', { class: 'x', type: 'button', 'aria-label': '閉じる', onclick: close }, '×'),
     h('h3', {}, tpl(d.title, props) || ds.title),
     h('p', { class: 'ds-name' }, [tpl(d.subtitle, props), ds.short || ds.title].filter(Boolean).join('　／　')),
+    photoFig(d.photo, props),
     rows.length ? h('table', {}, h('tbody', {}, rows)) : null,
     geoLinks(geometry),
     ds.caveats?.length ? h('div', { class: 'cav' }, ds.caveats[0]) : null,
@@ -129,4 +130,14 @@ function geoLinks(geometry) {
   return h('div', { class: 'gls' },
     a('Googleマップ', `https://www.google.com/maps/search/?api=1&query=${lat},${lng}`),
     a('ストリートビュー', `https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${lat},${lng}`));
+}
+
+// 地区の写真（提供元のサーバーから直接表示。クリックで大きい写真を新しいタブで開く）
+function photoFig(ph, props) {
+  const src = ph && props[ph.src];
+  if (!src || !/^https?:\/\//.test(String(src))) return null;
+  const href = props[ph.href], cap = props[ph.caption] || '';
+  const img = h('img', { src, alt: cap, loading: 'lazy', referrerpolicy: 'no-referrer' });
+  return h('figure', { class: 'ph' }, /^https?:\/\//.test(String(href)) ? h('a', { href, target: '_blank', rel: 'noopener noreferrer', title: '大きい写真を開く' }, img) : img,
+    h('figcaption', {}, cap, ph.credit ? h('span', {}, ph.credit) : null));
 }

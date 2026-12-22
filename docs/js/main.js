@@ -3,6 +3,7 @@ import { baseStyle, setBasemap } from './basemaps.js';
 import { ensureLayer, setVisible, setOpacity, hitLayers } from './layers.js';
 import { wireJump } from './jump.js?v=2';
 import { wireBuffer } from './buffer.js?v=1';
+import { wireLabels } from './labels.js?v=1';
 import { buildPanel, setChecked, showDetail, hideDetail, wireSearch } from './ui.js';
 import { bboxOf, absUrl, debounce, tpl } from './util.js';
 
@@ -88,6 +89,7 @@ async function main() {
     map.addLayer({ id: 'hl-hover', type: 'line', source: 'hl-hover', paint: { 'line-color': '#111', 'line-width': 2.2, 'line-opacity': 0.8 } });
     await buildIndex();
     wireBuffer({ map, cat });
+    wireLabels({ map, cat });
     const chome = byId('chome');
     if (chome?.url) wireJump({ map, url: absUrl(chome.url), onTown: (geometry) => {
       clearSelection();

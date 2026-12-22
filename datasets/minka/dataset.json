@@ -11,7 +11,7 @@
   "name": "福井県「伝統的民家群保存活用推進地区」",
   "url": "https://www.pref.fukui.lg.jp/doc/bunshin/suishinchiku-shitei.html"
  },
- "version": "v11",
+ "version": "v12",
  "updated": "2026-12-22",
  "tags": [
   "民家",
@@ -20,7 +20,7 @@
  ],
  "type": "geojson",
  "input": {
-  "path": "sources/minka_v11.gpkg",
+  "path": "sources/minka_v12.gpkg",
   "prepare": "datasets/minka/prepare.py"
  },
  "fields": [
@@ -37,18 +37,16 @@
    "label": "通称"
   },
   {
+   "key": "designated",
+   "label": "指定年度"
+  },
+  {
    "key": "address",
    "label": "区域"
   },
   {
-   "key": "households",
-   "label": "世帯数（約）",
-   "unit": "世帯"
-  },
-  {
-   "key": "minka_n",
-   "label": "伝統的民家等",
-   "unit": "戸"
+   "key": "status",
+   "label": "状況"
   },
   {
    "key": "history",
@@ -63,6 +61,14 @@
    "label": "県の地区範囲図（PDF）",
    "type": "link",
    "linkText": "県のPDFを開く"
+  },
+  {
+   "key": "photo_s",
+   "label": "写真（縮小）"
+  },
+  {
+   "key": "photo_url",
+   "label": "写真（拡大）"
   },
   {
    "key": "method",
@@ -84,12 +90,22 @@
    "label": "面積",
    "unit": "ha",
    "digits": 1
+  },
+  {
+   "key": "households",
+   "label": "世帯数（約）",
+   "unit": "世帯"
+  },
+  {
+   "key": "minka_n",
+   "label": "伝統的民家等",
+   "unit": "戸"
   }
  ],
  "display": {
   "geometry": "polygon",
   "title": "{name}",
-  "subtitle": "{city}",
+  "subtitle": "{city}　{designated}指定",
   "style": {
    "fill": {
     "color": "#d9622b",
@@ -101,10 +117,8 @@
    }
   },
   "popupFields": [
-   "alias",
    "address",
-   "households",
-   "minka_n",
+   "status",
    "history",
    "activities",
    "range_pdf",
@@ -119,7 +133,13 @@
    "alias",
    "address"
   ],
-  "hover": true
+  "hover": true,
+  "photo": {
+   "src": "photo_s",
+   "href": "photo_url",
+   "caption": "alias",
+   "credit": "写真：福井県"
+  }
  },
  "caveats": [
   "県の地区範囲図（PDF）を地図に合わせた概略で、公式の範囲を示すものではありません。正確な範囲は県の公表資料を確認してください。",

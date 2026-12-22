@@ -1,0 +1,93 @@
+{
+ "id": "agri_type1",
+ "order": 30,
+ "theme": "agri",
+ "title": "農業地域類型（第1次分類）",
+ "short": "農業地域類型1",
+ "description": "農林水産省の「農業地域類型」の第1次分類（都市的地域・平地農業地域・中間農業地域・山間農業地域）を、旧市区町村の区域ごとに色分けした地図です。",
+ "provider": "農林水産省（元データ）／青木和人（加工）",
+ "license": "要確認（農林水産省のデータの利用条件を確認中）",
+ "source": {
+  "name": "農林水産省 農林業センサス・農業地域類型（旧市区町村単位、2020年）",
+  "url": ""
+ },
+ "version": "v1",
+ "updated": "2026-12-23",
+ "tags": [
+  "農業",
+  "農業地域類型",
+  "農林業センサス"
+ ],
+ "type": "geojson",
+ "input": {
+  "path": "sources/agri_type_2020.geojson",
+  "prepare": "datasets/agri_type1/prepare.py"
+ },
+ "fields": [
+  {
+   "key": "city",
+   "label": "市町"
+  },
+  {
+   "key": "name",
+   "label": "旧市町村"
+  },
+  {
+   "key": "class1",
+   "label": "第1次分類"
+  },
+  {
+   "key": "class2",
+   "label": "第2次分類"
+  },
+  {
+   "key": "area_ha",
+   "label": "面積",
+   "unit": "ha",
+   "digits": 0
+  }
+ ],
+ "output": {
+  "precision": 5
+ },
+ "display": {
+  "geometry": "polygon",
+  "title": "{name}",
+  "subtitle": "{city}",
+  "style": {
+   "fill": {
+    "color": "#999999",
+    "opacity": 0.6
+   },
+   "line": {
+    "color": "#555555",
+    "width": 0.6
+   },
+   "colorBy": {
+    "field": "class1",
+    "values": {
+     "都市的地域": "#e41a1c",
+     "平地農業地域": "#4daf4a",
+     "中間農業地域": "#ff7f00",
+     "山間農業地域": "#984ea3",
+     "分類なし": "#cccccc"
+    },
+    "default": "#cccccc"
+   }
+  },
+  "popupFields": [
+   "class1",
+   "class2",
+   "area_ha"
+  ],
+  "search": [
+   "name",
+   "city"
+  ],
+  "hover": true
+ },
+ "caveats": [
+  "旧市区町村（昭和の大合併前の市町村）を単位にした区域です。集落ごとの区域ではありません。",
+  "境界は表示用に簡略化しています（約15m）。分類は元データのままで、「分類なし」は元データに分類がない区域です。"
+ ]
+}

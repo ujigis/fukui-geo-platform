@@ -80,6 +80,11 @@
    "order": 3
   },
   {
+   "id": "agri",
+   "title": "農林業",
+   "order": 4
+  },
+  {
    "id": "admin",
    "title": "行政界",
    "order": 9
@@ -102,7 +107,7 @@
  "plugins": [
   "plugins/coords.js"
  ],
- "generated": "2026-12-22",
+ "generated": "2026-12-23",
  "datasets": [
   {
    "id": "minka",
@@ -254,13 +259,13 @@
     "linkText": "福井県のページ（伝統的民家群保存活用推進地区）"
    },
    "url": "data/minka/minka.geojson",
-   "count": 51,
    "bbox": [
     135.51193,
     35.38606,
     136.54185,
     36.21921
    ],
+   "count": 51,
    "size": 653216,
    "sha1": "2260458c7c"
   },
@@ -321,15 +326,212 @@
     "公開の許諾は福井市に確認中です。確認が取れるまで、二次利用はお控えください。"
    ],
    "url": "data/suisenbata/suisenbata.geojson",
-   "count": 222,
    "bbox": [
     135.95987,
     35.83244,
     136.05964,
     36.02404
    ],
+   "count": 222,
    "size": 1436085,
    "sha1": "6e5c426bf4"
+  },
+  {
+   "id": "agri_type1",
+   "order": 30,
+   "theme": "agri",
+   "title": "農業地域類型（第1次分類）",
+   "short": "農業地域類型1",
+   "description": "農林水産省の「農業地域類型」の第1次分類（都市的地域・平地農業地域・中間農業地域・山間農業地域）を、旧市区町村の区域ごとに色分けした地図です。",
+   "provider": "農林水産省（元データ）／青木和人（加工）",
+   "license": "要確認（農林水産省のデータの利用条件を確認中）",
+   "source": {
+    "name": "農林水産省 農林業センサス・農業地域類型（旧市区町村単位、2020年）",
+    "url": ""
+   },
+   "version": "v1",
+   "updated": "2026-12-23",
+   "tags": [
+    "農業",
+    "農業地域類型",
+    "農林業センサス"
+   ],
+   "type": "geojson",
+   "fields": [
+    {
+     "key": "city",
+     "label": "市町"
+    },
+    {
+     "key": "name",
+     "label": "旧市町村"
+    },
+    {
+     "key": "class1",
+     "label": "第1次分類"
+    },
+    {
+     "key": "class2",
+     "label": "第2次分類"
+    },
+    {
+     "key": "area_ha",
+     "label": "面積",
+     "unit": "ha",
+     "digits": 0
+    }
+   ],
+   "output": {
+    "precision": 5
+   },
+   "display": {
+    "geometry": "polygon",
+    "title": "{name}",
+    "subtitle": "{city}",
+    "style": {
+     "fill": {
+      "color": "#999999",
+      "opacity": 0.6
+     },
+     "line": {
+      "color": "#555555",
+      "width": 0.6
+     },
+     "colorBy": {
+      "field": "class1",
+      "values": {
+       "都市的地域": "#e41a1c",
+       "平地農業地域": "#4daf4a",
+       "中間農業地域": "#ff7f00",
+       "山間農業地域": "#984ea3",
+       "分類なし": "#cccccc"
+      },
+      "default": "#cccccc"
+     }
+    },
+    "popupFields": [
+     "class1",
+     "class2",
+     "area_ha"
+    ],
+    "search": [
+     "name",
+     "city"
+    ],
+    "hover": true
+   },
+   "caveats": [
+    "旧市区町村（昭和の大合併前の市町村）を単位にした区域です。集落ごとの区域ではありません。",
+    "境界は表示用に簡略化しています（約15m）。分類は元データのままで、「分類なし」は元データに分類がない区域です。"
+   ],
+   "url": "data/agri_type1/agri_type1.geojson",
+   "count": 187,
+   "bbox": [
+    135.44934,
+    35.34369,
+    136.83236,
+    36.29681
+   ],
+   "size": 1297965,
+   "sha1": "e81bdf0bc6"
+  },
+  {
+   "id": "agri_type2",
+   "order": 31,
+   "theme": "agri",
+   "title": "農業地域類型（第2次分類）",
+   "short": "農業地域類型2",
+   "description": "農業地域類型の第2次分類（水田型・田畑型・畑地型）を、旧市区町村の区域ごとに色分けした地図です。",
+   "provider": "農林水産省（元データ）／青木和人（加工）",
+   "license": "要確認（農林水産省のデータの利用条件を確認中）",
+   "source": {
+    "name": "農林水産省 農林業センサス・農業地域類型（旧市区町村単位、2020年）",
+    "url": ""
+   },
+   "version": "v1",
+   "updated": "2026-12-23",
+   "tags": [
+    "農業",
+    "農業地域類型",
+    "農林業センサス"
+   ],
+   "type": "geojson",
+   "fields": [
+    {
+     "key": "city",
+     "label": "市町"
+    },
+    {
+     "key": "name",
+     "label": "旧市町村"
+    },
+    {
+     "key": "class1",
+     "label": "第1次分類"
+    },
+    {
+     "key": "class2",
+     "label": "第2次分類"
+    },
+    {
+     "key": "area_ha",
+     "label": "面積",
+     "unit": "ha",
+     "digits": 0
+    }
+   ],
+   "output": {
+    "precision": 5
+   },
+   "display": {
+    "geometry": "polygon",
+    "title": "{name}",
+    "subtitle": "{city}",
+    "style": {
+     "fill": {
+      "color": "#999999",
+      "opacity": 0.6
+     },
+     "line": {
+      "color": "#555555",
+      "width": 0.6
+     },
+     "colorBy": {
+      "field": "class2",
+      "values": {
+       "水田型": "#a6cee3",
+       "田畑型": "#33a02c",
+       "畑地型": "#fb9a99",
+       "分類なし": "#cccccc"
+      },
+      "default": "#cccccc"
+     }
+    },
+    "popupFields": [
+     "class1",
+     "class2",
+     "area_ha"
+    ],
+    "search": [
+     "name",
+     "city"
+    ],
+    "hover": true
+   },
+   "caveats": [
+    "旧市区町村（昭和の大合併前の市町村）を単位にした区域です。集落ごとの区域ではありません。",
+    "境界は表示用に簡略化しています（約15m）。分類は元データのままで、「分類なし」は元データに分類がない区域です。"
+   ],
+   "url": "data/agri_type2/agri_type2.geojson",
+   "count": 187,
+   "bbox": [
+    135.44934,
+    35.34369,
+    136.83236,
+    36.29681
+   ],
+   "size": 1297965,
+   "sha1": "971d56426e"
   },
   {
    "id": "school_es",
@@ -386,13 +588,13 @@
     "国土数値情報のため、最新の状況と異なる場合があります（学校は令和3年度、医療機関は令和2年度）。位置は施設の代表点です。"
    ],
    "url": "data/school_es/school_es.geojson",
-   "count": 194,
    "bbox": [
     135.46707,
     35.40269,
     136.66808,
     36.28697
    ],
+   "count": 194,
    "size": 32152,
    "sha1": "0de36182e0"
   },
@@ -451,13 +653,13 @@
     "国土数値情報のため、最新の状況と異なる場合があります（学校は令和3年度、医療機関は令和2年度）。位置は施設の代表点です。"
    ],
    "url": "data/school_js/school_js.geojson",
-   "count": 83,
    "bbox": [
     135.46707,
     35.40301,
     136.6585,
     36.23397
    ],
+   "count": 83,
    "size": 13953,
    "sha1": "65df784f33"
   },
@@ -516,13 +718,13 @@
     "国土数値情報のため、最新の状況と異なる場合があります（学校は令和3年度、医療機関は令和2年度）。位置は施設の代表点です。"
    ],
    "url": "data/school_hs/school_hs.geojson",
-   "count": 37,
    "bbox": [
     135.74403,
     35.47576,
     136.50779,
     36.21836
    ],
+   "count": 37,
    "size": 6605,
    "sha1": "f7d51ed3db"
   },
@@ -581,13 +783,13 @@
     "国土数値情報のため、最新の状況と異なる場合があります（学校は令和3年度、医療機関は令和2年度）。位置は施設の代表点です。"
    ],
    "url": "data/kinder/kinder.geojson",
-   "count": 202,
    "bbox": [
     135.54189,
     35.39896,
     136.57328,
     36.26151
    ],
+   "count": 202,
    "size": 37515,
    "sha1": "611eb38a0a"
   },
@@ -646,13 +848,13 @@
     "国土数値情報のため、最新の状況と異なる場合があります（学校は令和3年度、医療機関は令和2年度）。位置は施設の代表点です。"
    ],
    "url": "data/hospital/hospital.geojson",
-   "count": 67,
    "bbox": [
     135.5472,
     35.4651,
     136.50609,
     36.2554
    ],
+   "count": 67,
    "size": 11507,
    "sha1": "08913786ee"
   },
@@ -748,6 +950,7 @@
      }
     ]
    },
+   "count": null,
    "size": 13004331,
    "sha1": "96eca99c5d"
   },
@@ -804,6 +1007,7 @@
      "label": "人口"
     }
    ],
+   "count": null,
    "size": 3642916,
    "sha1": "7ebb12bf03"
   }

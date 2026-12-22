@@ -3,7 +3,7 @@ import { baseStyle, setBasemap } from './basemaps.js';
 import { ensureLayer, setVisible, setOpacity, hitLayers } from './layers.js';
 import { wireJump } from './jump.js?v=2';
 import { wireBuffer } from './buffer.js?v=1';
-import { wireLabels } from './labels.js?v=1';
+import { wireLabels } from './labels.js?v=2';
 import { buildPanel, setChecked, showDetail, hideDetail, wireSearch } from './ui.js';
 import { bboxOf, absUrl, debounce, tpl } from './util.js';
 

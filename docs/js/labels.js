@@ -1,4 +1,4 @@
-// 「暮らし・施設」のレイヤーを表示しているとき、拡大すると施設名を地図に出す（ズーム13以上、画面内の最大200件）。
+// 「暮らし・施設」のレイヤーを表示しているとき、拡大すると施設名を地図に出す（ズーム12以上、画面内の最大200件）。
 import { bus } from './api.js';
 import { absUrl } from './util.js';
 
@@ -14,7 +14,7 @@ export function wireLabels({ map, cat }) {
   }
   async function update() {
     const my = ++seq;
-    const on = map.getZoom() >= 13 ? facs.filter((d) => document.querySelector(`input[data-ds="${d.id}"]`)?.checked) : [];
+    const on = map.getZoom() >= 12 ? facs.filter((d) => document.querySelector(`input[data-ds="${d.id}"]`)?.checked) : [];
     const items = [], b = map.getBounds();
     for (const d of on) {
       const col = d.display.style?.circle?.color || '#333';

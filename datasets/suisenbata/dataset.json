@@ -1,0 +1,60 @@
+{
+ "id": "suisenbata",
+ "order": 20,
+ "theme": "culture",
+ "title": "水仙畑（越前海岸の水仙畑 下岬の文化的景観）",
+ "short": "水仙畑",
+ "description": "福井市下岬地区（重要文化的景観「越前海岸の水仙畑 下岬の文化的景観」）の水仙畑を区画ごとに描いたポリゴンです。",
+ "provider": "要確認（元データの提供元）",
+ "license": "要確認（公開前に提供元へ確認）",
+ "source": {
+  "name": "水仙畑 v1（CAD由来のポリゴンを緯度経度に変換）",
+  "url": ""
+ },
+ "version": "v1",
+ "updated": "2026-12-10",
+ "tags": [
+  "水仙",
+  "文化的景観",
+  "農地"
+ ],
+ "type": "geojson",
+ "input": {
+  "path": "sources/suisenbata_v1.gpkg",
+  "prepare": "datasets/suisenbata/prepare.py"
+ },
+ "fields": [
+  {
+   "key": "id",
+   "label": "ID"
+  },
+  {
+   "key": "area_m2",
+   "label": "面積",
+   "unit": "㎡",
+   "digits": 0
+  }
+ ],
+ "display": {
+  "geometry": "polygon",
+  "title": "水仙畑 #{id}",
+  "style": {
+   "fill": {
+    "color": "#f2c500",
+    "opacity": 0.55
+   },
+   "line": {
+    "color": "#8a6d00",
+    "width": 1.0
+   }
+  },
+  "popupFields": [
+   "id",
+   "area_m2"
+  ],
+  "hover": true
+ },
+ "caveats": [
+  "元データはCADの図形です。現地での確認や更新が必要な、調査途中の区画データです。"
+ ]
+}

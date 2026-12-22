@@ -1,0 +1,89 @@
+{
+ "id": "minka",
+ "order": 10,
+ "theme": "culture",
+ "title": "伝統的民家群保存活用推進地区（地区範囲）",
+ "short": "民家群地区",
+ "description": "福井県が指定する「伝統的民家群保存活用推進地区」51地区の範囲。県が公表している地区範囲図（PDF）の境界線を、地理院地図などと位置合わせしてポリゴン化した概略データです。",
+ "provider": "福井県（元資料）／青木和人（位置合わせ・ポリゴン化）",
+ "license": "要確認（公開前に福井県へ確認）",
+ "source": {
+  "name": "福井県「伝統的民家群保存活用推進地区」",
+  "url": "https://www.pref.fukui.lg.jp/doc/bunshin/suishinchiku-shitei.html"
+ },
+ "version": "v10",
+ "updated": "2026-12-13",
+ "tags": [
+  "民家",
+  "歴史的風致",
+  "地区範囲"
+ ],
+ "type": "geojson",
+ "input": {
+  "path": "sources/minka_v10.gpkg",
+  "prepare": "datasets/minka/prepare.py"
+ },
+ "fields": [
+  {
+   "key": "city",
+   "label": "市町"
+  },
+  {
+   "key": "name",
+   "label": "地区名"
+  },
+  {
+   "key": "method",
+   "label": "位置合わせの方法"
+  },
+  {
+   "key": "err_m",
+   "label": "位置誤差の目安",
+   "unit": "m",
+   "digits": 1
+  },
+  {
+   "key": "match",
+   "label": "一致度（0〜1）",
+   "digits": 2
+  },
+  {
+   "key": "area_ha",
+   "label": "面積",
+   "unit": "ha",
+   "digits": 1
+  }
+ ],
+ "display": {
+  "geometry": "polygon",
+  "title": "{name}",
+  "subtitle": "{city}",
+  "style": {
+   "fill": {
+    "color": "#d9622b",
+    "opacity": 0.38
+   },
+   "line": {
+    "color": "#a63f10",
+    "width": 1.6
+   }
+  },
+  "popupFields": [
+   "city",
+   "name",
+   "area_ha",
+   "method",
+   "err_m",
+   "match"
+  ],
+  "search": [
+   "name",
+   "city"
+  ],
+  "hover": true
+ },
+ "caveats": [
+  "県の地区範囲図（PDF）を地図に合わせた概略で、公式の範囲を示すものではありません。正確な範囲は県の公表資料を確認してください。",
+  "位置誤差は、位置合わせに使った目印のずれの平均です（数m〜20m程度）。誤差が空欄の地区は、道路・建物との一致度で位置を決めています。"
+ ]
+}

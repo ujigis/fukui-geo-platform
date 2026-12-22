@@ -1,0 +1,54 @@
+{
+ "id": "chome",
+ "order": 91,
+ "theme": "admin",
+ "title": "町丁・字界（福井県）",
+ "short": "町丁・字界",
+ "description": "福井県内の町丁・字の境界（交通事故マップと共通のデータ）。拡大すると表示されます。",
+ "provider": "総務省統計局 境界データ（e-Stat）を加工",
+ "license": "政府標準利用規約（第2.0版）",
+ "source": {
+  "name": "e-Stat 境界データ",
+  "url": "https://www.e-stat.go.jp/gis"
+ },
+ "version": "v1",
+ "updated": "2026-12-12",
+ "type": "geojson",
+ "url": "data/common/fukui_chome.geojson",
+ "bbox": [
+  135.45,
+  35.34,
+  136.83,
+  36.3
+ ],
+ "display": {
+  "geometry": "polygon",
+  "title": "{n}",
+  "popup": true,
+  "style": {
+   "fill": {
+    "color": "#ffffff",
+    "opacity": 0.0
+   },
+   "line": {
+    "color": "#6a7b8c",
+    "width": 0.8
+   }
+  },
+  "minzoom": 11,
+  "popupFields": [
+   "n"
+  ],
+  "hover": true
+ },
+ "fields": [
+  {
+   "key": "n",
+   "label": "町丁・字名"
+  },
+  {
+   "key": "p",
+   "label": "人口"
+  }
+ ]
+}

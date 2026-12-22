@@ -1,0 +1,100 @@
+{
+ "title": "ふくいジオプラットフォーム（仮称）",
+ "subtitle": "福井県の地理空間情報を重ねて見る",
+ "map": {
+  "center": [
+   136.2,
+   35.85
+  ],
+  "zoom": 8.4,
+  "bounds": [
+   135.4,
+   35.3,
+   136.9,
+   36.32
+  ],
+  "maxZoom": 18,
+  "defaultBasemap": "gsi_pale"
+ },
+ "basemaps": [
+  {
+   "id": "gsi_pale",
+   "title": "地理院地図（淡色）",
+   "tiles": [
+    "https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png"
+   ],
+   "maxzoom": 18,
+   "attribution": "<a href=\"https://maps.gsi.go.jp/development/ichiran.html\" target=\"_blank\" rel=\"noopener\">国土地理院</a>"
+  },
+  {
+   "id": "gsi_std",
+   "title": "地理院地図（標準）",
+   "tiles": [
+    "https://cyberjapandata.gsi.go.jp/xyz/std/{z}/{x}/{y}.png"
+   ],
+   "maxzoom": 18,
+   "attribution": "<a href=\"https://maps.gsi.go.jp/development/ichiran.html\" target=\"_blank\" rel=\"noopener\">国土地理院</a>"
+  },
+  {
+   "id": "gsi_photo",
+   "title": "地理院 写真（最新）",
+   "tiles": [
+    "https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/{z}/{x}/{y}.jpg"
+   ],
+   "maxzoom": 18,
+   "attribution": "<a href=\"https://maps.gsi.go.jp/development/ichiran.html\" target=\"_blank\" rel=\"noopener\">国土地理院</a>"
+  },
+  {
+   "id": "gsi_relief",
+   "title": "地理院 色別標高図",
+   "tiles": [
+    "https://cyberjapandata.gsi.go.jp/xyz/relief/{z}/{x}/{y}.png"
+   ],
+   "maxzoom": 15,
+   "attribution": "<a href=\"https://maps.gsi.go.jp/development/ichiran.html\" target=\"_blank\" rel=\"noopener\">国土地理院</a>"
+  },
+  {
+   "id": "osm",
+   "title": "OpenStreetMap",
+   "tiles": [
+    "https://tile.openstreetmap.org/{z}/{x}/{y}.png"
+   ],
+   "maxzoom": 19,
+   "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noopener\">OpenStreetMap</a> contributors"
+  }
+ ],
+ "themes": [
+  {
+   "id": "culture",
+   "title": "文化・景観",
+   "order": 1
+  },
+  {
+   "id": "disaster",
+   "title": "防災・安全",
+   "order": 2
+  },
+  {
+   "id": "admin",
+   "title": "行政界",
+   "order": 9
+  }
+ ],
+ "apps": [
+  {
+   "id": "acc-national",
+   "title": "全国交通事故マップ",
+   "description": "警察庁オープンデータ2019〜2025年（約218万件）",
+   "url": "https://ujigis.github.io/traffic-accident-map/"
+  },
+  {
+   "id": "acc-fukui",
+   "title": "福井県交通事故マップ",
+   "description": "市町・町丁別の件数と人口あたり",
+   "url": "https://ujigis.github.io/traffic-accident-map/fukui.html"
+  }
+ ],
+ "plugins": [
+  "plugins/coords.js"
+ ]
+}

@@ -1,0 +1,415 @@
+{
+ "title": "ふくいジオプラットフォーム（仮称）",
+ "subtitle": "福井県の地理空間情報を重ねて見る",
+ "map": {
+  "center": [
+   136.2,
+   35.85
+  ],
+  "zoom": 8.4,
+  "bounds": [
+   135.4,
+   35.3,
+   136.9,
+   36.32
+  ],
+  "maxZoom": 18,
+  "defaultBasemap": "gsi_pale"
+ },
+ "basemaps": [
+  {
+   "id": "gsi_pale",
+   "title": "地理院地図（淡色）",
+   "tiles": [
+    "https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png"
+   ],
+   "maxzoom": 18,
+   "attribution": "<a href=\"https://maps.gsi.go.jp/development/ichiran.html\" target=\"_blank\" rel=\"noopener\">国土地理院</a>"
+  },
+  {
+   "id": "gsi_std",
+   "title": "地理院地図（標準）",
+   "tiles": [
+    "https://cyberjapandata.gsi.go.jp/xyz/std/{z}/{x}/{y}.png"
+   ],
+   "maxzoom": 18,
+   "attribution": "<a href=\"https://maps.gsi.go.jp/development/ichiran.html\" target=\"_blank\" rel=\"noopener\">国土地理院</a>"
+  },
+  {
+   "id": "gsi_photo",
+   "title": "地理院 写真（最新）",
+   "tiles": [
+    "https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/{z}/{x}/{y}.jpg"
+   ],
+   "maxzoom": 18,
+   "attribution": "<a href=\"https://maps.gsi.go.jp/development/ichiran.html\" target=\"_blank\" rel=\"noopener\">国土地理院</a>"
+  },
+  {
+   "id": "gsi_relief",
+   "title": "地理院 色別標高図",
+   "tiles": [
+    "https://cyberjapandata.gsi.go.jp/xyz/relief/{z}/{x}/{y}.png"
+   ],
+   "maxzoom": 15,
+   "attribution": "<a href=\"https://maps.gsi.go.jp/development/ichiran.html\" target=\"_blank\" rel=\"noopener\">国土地理院</a>"
+  },
+  {
+   "id": "osm",
+   "title": "OpenStreetMap",
+   "tiles": [
+    "https://tile.openstreetmap.org/{z}/{x}/{y}.png"
+   ],
+   "maxzoom": 19,
+   "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noopener\">OpenStreetMap</a> contributors"
+  }
+ ],
+ "themes": [
+  {
+   "id": "culture",
+   "title": "文化・景観",
+   "order": 1
+  },
+  {
+   "id": "disaster",
+   "title": "防災・安全",
+   "order": 2
+  },
+  {
+   "id": "admin",
+   "title": "行政界",
+   "order": 9
+  }
+ ],
+ "apps": [
+  {
+   "id": "acc-national",
+   "title": "全国交通事故マップ",
+   "description": "警察庁オープンデータ2019〜2025年（約218万件）",
+   "url": "https://ujigis.github.io/traffic-accident-map/"
+  },
+  {
+   "id": "acc-fukui",
+   "title": "福井県交通事故マップ",
+   "description": "市町・町丁別の件数と人口あたり",
+   "url": "https://ujigis.github.io/traffic-accident-map/fukui.html"
+  }
+ ],
+ "plugins": [
+  "plugins/coords.js"
+ ],
+ "generated": "2026-12-22",
+ "datasets": [
+  {
+   "id": "minka",
+   "order": 10,
+   "theme": "culture",
+   "title": "伝統的民家群保存活用推進地区（地区範囲）",
+   "short": "民家群地区",
+   "description": "福井県が指定する「伝統的民家群保存活用推進地区」51地区の範囲。県が公表している地区範囲図（PDF）の境界線を、地理院地図などと位置合わせしてポリゴン化した概略データです。",
+   "provider": "福井県（元資料）／青木和人（位置合わせ・ポリゴン化）",
+   "license": "要確認（公開前に福井県へ確認）",
+   "source": {
+    "name": "福井県「伝統的民家群保存活用推進地区」",
+    "url": "https://www.pref.fukui.lg.jp/doc/bunshin/suishinchiku-shitei.html"
+   },
+   "version": "v10",
+   "updated": "2026-12-13",
+   "tags": [
+    "民家",
+    "歴史的風致",
+    "地区範囲"
+   ],
+   "type": "geojson",
+   "fields": [
+    {
+     "key": "city",
+     "label": "市町"
+    },
+    {
+     "key": "name",
+     "label": "地区名"
+    },
+    {
+     "key": "method",
+     "label": "位置合わせの方法"
+    },
+    {
+     "key": "err_m",
+     "label": "位置誤差の目安",
+     "unit": "m",
+     "digits": 1
+    },
+    {
+     "key": "match",
+     "label": "一致度（0〜1）",
+     "digits": 2
+    },
+    {
+     "key": "area_ha",
+     "label": "面積",
+     "unit": "ha",
+     "digits": 1
+    }
+   ],
+   "display": {
+    "geometry": "polygon",
+    "title": "{name}",
+    "subtitle": "{city}",
+    "style": {
+     "fill": {
+      "color": "#d9622b",
+      "opacity": 0.38
+     },
+     "line": {
+      "color": "#a63f10",
+      "width": 1.6
+     }
+    },
+    "popupFields": [
+     "city",
+     "name",
+     "area_ha",
+     "method",
+     "err_m",
+     "match"
+    ],
+    "search": [
+     "name",
+     "city"
+    ],
+    "hover": true
+   },
+   "caveats": [
+    "県の地区範囲図（PDF）を地図に合わせた概略で、公式の範囲を示すものではありません。正確な範囲は県の公表資料を確認してください。",
+    "位置誤差は、位置合わせに使った目印のずれの平均です（数m〜20m程度）。誤差が空欄の地区は、道路・建物との一致度で位置を決めています。"
+   ],
+   "url": "data/minka/minka.geojson",
+   "count": 51,
+   "bbox": [
+    135.51193,
+    35.38606,
+    136.54185,
+    36.21921
+   ],
+   "size": 604705,
+   "sha1": "912996eded"
+  },
+  {
+   "id": "suisenbata",
+   "order": 20,
+   "theme": "culture",
+   "title": "水仙畑（越前海岸の水仙畑 下岬の文化的景観）",
+   "short": "水仙畑",
+   "description": "福井市下岬地区（重要文化的景観「越前海岸の水仙畑 下岬の文化的景観」）の水仙畑を区画ごとに描いたポリゴンです。",
+   "provider": "要確認（元データの提供元）",
+   "license": "要確認（公開前に提供元へ確認）",
+   "source": {
+    "name": "水仙畑 v1（CAD由来のポリゴンを緯度経度に変換）",
+    "url": ""
+   },
+   "version": "v1",
+   "updated": "2026-12-10",
+   "tags": [
+    "水仙",
+    "文化的景観",
+    "農地"
+   ],
+   "type": "geojson",
+   "fields": [
+    {
+     "key": "id",
+     "label": "ID"
+    },
+    {
+     "key": "area_m2",
+     "label": "面積",
+     "unit": "㎡",
+     "digits": 0
+    }
+   ],
+   "display": {
+    "geometry": "polygon",
+    "title": "水仙畑 #{id}",
+    "style": {
+     "fill": {
+      "color": "#f2c500",
+      "opacity": 0.55
+     },
+     "line": {
+      "color": "#8a6d00",
+      "width": 1.0
+     }
+    },
+    "popupFields": [
+     "id",
+     "area_m2"
+    ],
+    "hover": true
+   },
+   "caveats": [
+    "元データはCADの図形です。現地での確認や更新が必要な、調査途中の区画データです。"
+   ],
+   "url": "data/suisenbata/suisenbata.geojson",
+   "count": 222,
+   "bbox": [
+    135.95987,
+    35.83244,
+    136.05964,
+    36.02404
+   ],
+   "size": 1436085,
+   "sha1": "6e5c426bf4"
+  },
+  {
+   "id": "admin",
+   "order": 90,
+   "theme": "admin",
+   "title": "都道府県界・市区町村界",
+   "short": "都道府県界・市町界",
+   "description": "全国の都道府県界と市区町村界（交通事故マップと共通のデータ）。",
+   "provider": "国土交通省 国土数値情報 等を加工（交通事故マップの作成時に整備）",
+   "license": "国土数値情報の利用規約に従う",
+   "source": {
+    "name": "国土数値情報（行政区域）",
+    "url": "https://nlftp.mlit.go.jp/ksj/"
+   },
+   "version": "v1",
+   "updated": "2026-12-12",
+   "type": "vector-pmtiles",
+   "url": "data/common/bound.pmtiles",
+   "bbox": [
+    122.9,
+    24.0,
+    153.99,
+    45.56
+   ],
+   "display": {
+    "geometry": "line",
+    "interactive": false,
+    "layers": [
+     {
+      "suffix": "city",
+      "sourceLayer": "city",
+      "type": "line",
+      "minzoom": 6,
+      "paint": {
+       "line-color": "#3f5166",
+       "line-width": [
+        "interpolate",
+        [
+         "linear"
+        ],
+        [
+         "zoom"
+        ],
+        6,
+        0.7,
+        9,
+        1.3,
+        12,
+        1.8
+       ],
+       "line-dasharray": [
+        3,
+        2
+       ],
+       "line-opacity": 0.85
+      }
+     },
+     {
+      "suffix": "pref",
+      "sourceLayer": "pref",
+      "type": "line",
+      "paint": {
+       "line-color": "#2b3a4a",
+       "line-width": [
+        "interpolate",
+        [
+         "linear"
+        ],
+        [
+         "zoom"
+        ],
+        3,
+        0.8,
+        8,
+        2.0,
+        12,
+        3.0
+       ]
+      }
+     }
+    ],
+    "legend": [
+     {
+      "label": "都道府県界",
+      "color": "#2b3a4a"
+     },
+     {
+      "label": "市区町村界",
+      "color": "#3f5166",
+      "dash": true
+     }
+    ]
+   },
+   "size": 13004331,
+   "sha1": "96eca99c5d"
+  },
+  {
+   "id": "chome",
+   "order": 91,
+   "theme": "admin",
+   "title": "町丁・字界（福井県）",
+   "short": "町丁・字界",
+   "description": "福井県内の町丁・字の境界（交通事故マップと共通のデータ）。拡大すると表示されます。",
+   "provider": "総務省統計局 境界データ（e-Stat）を加工",
+   "license": "政府標準利用規約（第2.0版）",
+   "source": {
+    "name": "e-Stat 境界データ",
+    "url": "https://www.e-stat.go.jp/gis"
+   },
+   "version": "v1",
+   "updated": "2026-12-12",
+   "type": "geojson",
+   "url": "data/common/fukui_chome.geojson",
+   "bbox": [
+    135.45,
+    35.34,
+    136.83,
+    36.3
+   ],
+   "display": {
+    "geometry": "polygon",
+    "title": "{n}",
+    "popup": true,
+    "style": {
+     "fill": {
+      "color": "#ffffff",
+      "opacity": 0.0
+     },
+     "line": {
+      "color": "#6a7b8c",
+      "width": 0.8
+     }
+    },
+    "minzoom": 11,
+    "popupFields": [
+     "n"
+    ],
+    "hover": true
+   },
+   "fields": [
+    {
+     "key": "n",
+     "label": "町丁・字名"
+    },
+    {
+     "key": "p",
+     "label": "人口"
+    }
+   ],
+   "size": 3642916,
+   "sha1": "7ebb12bf03"
+  }
+ ]
+}

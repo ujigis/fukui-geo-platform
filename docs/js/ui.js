@@ -92,7 +92,9 @@ function infoNode(ds) {
   add('版・更新日', [ds.version, ds.updated].filter(Boolean).join('　'));
   add('件数', ds.count != null ? ds.count.toLocaleString('ja-JP') + ' 件' : '');
   add('ファイル', ds.size ? (ds.size / 1048576).toFixed(1) + ' MB' : '');
-  const out = h('div', {}, h('h3', {}, ds.title), h('p', {}, ds.description || ''), dl);
+  const ab = ds.about, aboutBox = ab ? h('div', { class: 'about' }, h('h4', {}, ab.title), h('p', {}, ab.text),
+    /^https?:\/\//.test(ab.url || '') ? h('p', {}, h('a', { href: ab.url, target: '_blank', rel: 'noopener noreferrer' }, ab.linkText || ab.url)) : null) : null;
+  const out = h('div', {}, h('h3', {}, ds.title), aboutBox, h('p', {}, ds.description || ''), dl);
   if (ds.caveats?.length) out.append(h('ul', {}, ds.caveats.map((c) => h('li', {}, c))));
   if (ds.type === 'geojson' && ds.url) out.append(h('p', {}, h('a', { href: ds.url, download: '' }, 'GeoJSONをダウンロード')));
   return out;

@@ -75,6 +75,11 @@
    "order": 2
   },
   {
+   "id": "life",
+   "title": "暮らし・施設",
+   "order": 3
+  },
+  {
    "id": "admin",
    "title": "行政界",
    "order": 9
@@ -105,15 +110,15 @@
    "theme": "culture",
    "title": "伝統的民家群保存活用推進地区（地区範囲）",
    "short": "民家群地区",
-   "description": "福井県が指定する「伝統的民家群保存活用推進地区」51地区の範囲。県が公表している地区範囲図（PDF）の境界線を、地理院地図などと位置合わせしてポリゴン化した概略データです。",
+   "description": "福井県が指定する「伝統的民家群保存活用推進地区」51地区の範囲。県が公表している地区範囲図（PDF）の境界線を、地理院地図などと位置合わせしてポリゴン化した概略データです。 区域・世帯数・伝統的民家等の戸数・歴史と特徴・主な活動は、県の「指定地区一覧」ページ（2026年12月22日時点）から転記しています。",
    "provider": "福井県（元資料）／青木和人（位置合わせ・ポリゴン化）",
    "license": "要確認（公開前に福井県へ確認）",
    "source": {
     "name": "福井県「伝統的民家群保存活用推進地区」",
     "url": "https://www.pref.fukui.lg.jp/doc/bunshin/suishinchiku-shitei.html"
    },
-   "version": "v10",
-   "updated": "2026-12-13",
+   "version": "v11",
+   "updated": "2026-12-22",
    "tags": [
     "民家",
     "歴史的風致",
@@ -128,6 +133,38 @@
     {
      "key": "name",
      "label": "地区名"
+    },
+    {
+     "key": "alias",
+     "label": "通称"
+    },
+    {
+     "key": "address",
+     "label": "区域"
+    },
+    {
+     "key": "households",
+     "label": "世帯数（約）",
+     "unit": "世帯"
+    },
+    {
+     "key": "minka_n",
+     "label": "伝統的民家等",
+     "unit": "戸"
+    },
+    {
+     "key": "history",
+     "label": "歴史・特徴"
+    },
+    {
+     "key": "activities",
+     "label": "主な活動"
+    },
+    {
+     "key": "range_pdf",
+     "label": "県の地区範囲図（PDF）",
+     "type": "link",
+     "linkText": "県のPDFを開く"
     },
     {
      "key": "method",
@@ -166,8 +203,13 @@
      }
     },
     "popupFields": [
-     "city",
-     "name",
+     "alias",
+     "address",
+     "households",
+     "minka_n",
+     "history",
+     "activities",
+     "range_pdf",
      "area_ha",
      "method",
      "err_m",
@@ -175,7 +217,9 @@
     ],
     "search": [
      "name",
-     "city"
+     "city",
+     "alias",
+     "address"
     ],
     "hover": true
    },
@@ -191,8 +235,8 @@
     136.54185,
     36.21921
    ],
-   "size": 604705,
-   "sha1": "912996eded"
+   "size": 639108,
+   "sha1": "81bc9abd5c"
   },
   {
    "id": "suisenbata",
@@ -260,6 +304,331 @@
    ],
    "size": 1436085,
    "sha1": "6e5c426bf4"
+  },
+  {
+   "id": "school_es",
+   "order": 40,
+   "theme": "life",
+   "title": "小学校（福井県）",
+   "short": "小学校",
+   "description": "福井県内の小学校の位置（194か所）。交通事故マップの「学校・病院を重ねる」と共通のデータです。",
+   "provider": "国土交通省（国土数値情報）を加工",
+   "license": "国土数値情報の利用規約に従う",
+   "source": {
+    "name": "国土数値情報「学校データ」（P29、令和3年度）",
+    "url": "https://nlftp.mlit.go.jp/ksj/"
+   },
+   "version": "v1",
+   "updated": "2026-12-22",
+   "tags": [
+    "小学校",
+    "施設"
+   ],
+   "type": "geojson",
+   "fields": [
+    {
+     "key": "name",
+     "label": "名称"
+    },
+    {
+     "key": "kind",
+     "label": "種別"
+    }
+   ],
+   "display": {
+    "geometry": "point",
+    "title": "{name}",
+    "subtitle": "小学校",
+    "style": {
+     "circle": {
+      "color": "#2e9e5b",
+      "radius": 5.5,
+      "stroke": "#ffffff"
+     }
+    },
+    "popupFields": [
+     "name",
+     "kind"
+    ],
+    "search": [
+     "name"
+    ],
+    "hover": true,
+    "minzoom": 8
+   },
+   "caveats": [
+    "国土数値情報のため、最新の状況と異なる場合があります（学校は令和3年度、医療機関は令和2年度）。位置は施設の代表点です。"
+   ],
+   "url": "data/school_es/school_es.geojson",
+   "count": 194,
+   "bbox": [
+    135.46707,
+    35.40269,
+    136.66808,
+    36.28697
+   ],
+   "size": 32152,
+   "sha1": "0de36182e0"
+  },
+  {
+   "id": "school_js",
+   "order": 41,
+   "theme": "life",
+   "title": "中学校（福井県）",
+   "short": "中学校",
+   "description": "福井県内の中学校の位置（83か所）。交通事故マップの「学校・病院を重ねる」と共通のデータです。",
+   "provider": "国土交通省（国土数値情報）を加工",
+   "license": "国土数値情報の利用規約に従う",
+   "source": {
+    "name": "国土数値情報「学校データ」（P29、令和3年度）",
+    "url": "https://nlftp.mlit.go.jp/ksj/"
+   },
+   "version": "v1",
+   "updated": "2026-12-22",
+   "tags": [
+    "中学校",
+    "施設"
+   ],
+   "type": "geojson",
+   "fields": [
+    {
+     "key": "name",
+     "label": "名称"
+    },
+    {
+     "key": "kind",
+     "label": "種別"
+    }
+   ],
+   "display": {
+    "geometry": "point",
+    "title": "{name}",
+    "subtitle": "中学校",
+    "style": {
+     "circle": {
+      "color": "#1a9aa8",
+      "radius": 5.5,
+      "stroke": "#ffffff"
+     }
+    },
+    "popupFields": [
+     "name",
+     "kind"
+    ],
+    "search": [
+     "name"
+    ],
+    "hover": true,
+    "minzoom": 8
+   },
+   "caveats": [
+    "国土数値情報のため、最新の状況と異なる場合があります（学校は令和3年度、医療機関は令和2年度）。位置は施設の代表点です。"
+   ],
+   "url": "data/school_js/school_js.geojson",
+   "count": 83,
+   "bbox": [
+    135.46707,
+    35.40301,
+    136.6585,
+    36.23397
+   ],
+   "size": 13953,
+   "sha1": "65df784f33"
+  },
+  {
+   "id": "school_hs",
+   "order": 42,
+   "theme": "life",
+   "title": "高等学校（福井県）",
+   "short": "高等学校",
+   "description": "福井県内の高等学校の位置（37か所）。交通事故マップの「学校・病院を重ねる」と共通のデータです。",
+   "provider": "国土交通省（国土数値情報）を加工",
+   "license": "国土数値情報の利用規約に従う",
+   "source": {
+    "name": "国土数値情報「学校データ」（P29、令和3年度）",
+    "url": "https://nlftp.mlit.go.jp/ksj/"
+   },
+   "version": "v1",
+   "updated": "2026-12-22",
+   "tags": [
+    "高等学校",
+    "施設"
+   ],
+   "type": "geojson",
+   "fields": [
+    {
+     "key": "name",
+     "label": "名称"
+    },
+    {
+     "key": "kind",
+     "label": "種別"
+    }
+   ],
+   "display": {
+    "geometry": "point",
+    "title": "{name}",
+    "subtitle": "高等学校",
+    "style": {
+     "circle": {
+      "color": "#7b4fb5",
+      "radius": 5.5,
+      "stroke": "#ffffff"
+     }
+    },
+    "popupFields": [
+     "name",
+     "kind"
+    ],
+    "search": [
+     "name"
+    ],
+    "hover": true,
+    "minzoom": 8
+   },
+   "caveats": [
+    "国土数値情報のため、最新の状況と異なる場合があります（学校は令和3年度、医療機関は令和2年度）。位置は施設の代表点です。"
+   ],
+   "url": "data/school_hs/school_hs.geojson",
+   "count": 37,
+   "bbox": [
+    135.74403,
+    35.47576,
+    136.50779,
+    36.21836
+   ],
+   "size": 6605,
+   "sha1": "f7d51ed3db"
+  },
+  {
+   "id": "kinder",
+   "order": 43,
+   "theme": "life",
+   "title": "幼稚園・こども園（福井県）",
+   "short": "幼稚園・こども園",
+   "description": "福井県内の幼稚園・こども園の位置（202か所）。交通事故マップの「学校・病院を重ねる」と共通のデータです。",
+   "provider": "国土交通省（国土数値情報）を加工",
+   "license": "国土数値情報の利用規約に従う",
+   "source": {
+    "name": "国土数値情報「学校データ」（P29、令和3年度）",
+    "url": "https://nlftp.mlit.go.jp/ksj/"
+   },
+   "version": "v1",
+   "updated": "2026-12-22",
+   "tags": [
+    "幼稚園・こども園",
+    "施設"
+   ],
+   "type": "geojson",
+   "fields": [
+    {
+     "key": "name",
+     "label": "名称"
+    },
+    {
+     "key": "kind",
+     "label": "種別"
+    }
+   ],
+   "display": {
+    "geometry": "point",
+    "title": "{name}",
+    "subtitle": "幼稚園・こども園",
+    "style": {
+     "circle": {
+      "color": "#e6a817",
+      "radius": 5.5,
+      "stroke": "#ffffff"
+     }
+    },
+    "popupFields": [
+     "name",
+     "kind"
+    ],
+    "search": [
+     "name"
+    ],
+    "hover": true,
+    "minzoom": 8
+   },
+   "caveats": [
+    "国土数値情報のため、最新の状況と異なる場合があります（学校は令和3年度、医療機関は令和2年度）。位置は施設の代表点です。"
+   ],
+   "url": "data/kinder/kinder.geojson",
+   "count": 202,
+   "bbox": [
+    135.54189,
+    35.39896,
+    136.57328,
+    36.26151
+   ],
+   "size": 37515,
+   "sha1": "611eb38a0a"
+  },
+  {
+   "id": "hospital",
+   "order": 44,
+   "theme": "life",
+   "title": "病院（福井県）",
+   "short": "病院",
+   "description": "福井県内の病院の位置（67か所）。交通事故マップの「学校・病院を重ねる」と共通のデータです。",
+   "provider": "国土交通省（国土数値情報）を加工",
+   "license": "国土数値情報の利用規約に従う",
+   "source": {
+    "name": "国土数値情報「医療機関データ」（P04、令和2年度）",
+    "url": "https://nlftp.mlit.go.jp/ksj/"
+   },
+   "version": "v1",
+   "updated": "2026-12-22",
+   "tags": [
+    "病院",
+    "施設"
+   ],
+   "type": "geojson",
+   "fields": [
+    {
+     "key": "name",
+     "label": "名称"
+    },
+    {
+     "key": "kind",
+     "label": "種別"
+    }
+   ],
+   "display": {
+    "geometry": "point",
+    "title": "{name}",
+    "subtitle": "病院",
+    "style": {
+     "circle": {
+      "color": "#e84f9a",
+      "radius": 5.5,
+      "stroke": "#ffffff"
+     }
+    },
+    "popupFields": [
+     "name",
+     "kind"
+    ],
+    "search": [
+     "name"
+    ],
+    "hover": true,
+    "minzoom": 8
+   },
+   "caveats": [
+    "国土数値情報のため、最新の状況と異なる場合があります（学校は令和3年度、医療機関は令和2年度）。位置は施設の代表点です。"
+   ],
+   "url": "data/hospital/hospital.geojson",
+   "count": 67,
+   "bbox": [
+    135.5472,
+    35.4651,
+    136.50609,
+    36.2554
+   ],
+   "size": 11507,
+   "sha1": "08913786ee"
   },
   {
    "id": "admin",

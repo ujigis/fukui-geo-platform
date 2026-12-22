@@ -14,7 +14,8 @@ def prepare(gdf):
     gdf['method'] = gdf['手法'].map(lambda s: next((v for k, v in METHOD if k in str(s)), str(s)))
     gdf['err_m'] = gdf['誤差m'].astype(float)
     gdf['match'] = gdf['一致度'].astype(float)
-    g = gdf.rename(columns={'市町': 'city', '地区名': 'name'})
+    g = gdf.rename(columns={'市町': 'city', '地区名': 'name', '所在地': 'address', '通称': 'alias', '世帯数': 'households',
+                            '民家戸数': 'minka_n', '歴史特徴': 'history', '主な活動': 'activities', '範囲PDF': 'range_pdf', '写真URL': 'photo_url'})
     # 大野市 城下町地区のように1地区が複数ポリゴンのものは、1つにまとめる
     g = g.dissolve(by=['city', 'name'], aggfunc='first', as_index=False)
     g['area_ha'] = g.to_crs(2448).area / 10000

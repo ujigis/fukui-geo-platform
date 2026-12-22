@@ -1,6 +1,8 @@
 import { bus, loadPlugins } from './api.js';
 import { baseStyle, setBasemap } from './basemaps.js';
 import { ensureLayer, setVisible, setOpacity, hitLayers } from './layers.js';
+import { wireJump } from './jump.js?v=2';
+import { wireBuffer } from './buffer.js?v=1';
 import { buildPanel, setChecked, showDetail, hideDetail, wireSearch } from './ui.js';
 import { bboxOf, absUrl, debounce, tpl } from './util.js';
 
@@ -71,7 +73,7 @@ async function main() {
   function select(ds, props, geometry, fly) {
     selected = { ds, props };
     map.getSource('hl-sel')?.setData({ type: 'FeatureCollection', features: geometry ? [{ type: 'Feature', geometry, properties: {} }] : [] });
-    showDetail(ds, props, clearSelection);
+    showDetail(ds, props, clearSelection, geometry);
     if (fly && geometry) { const b = bboxOf(geometry); map.fitBounds([[b[0], b[1]], [b[2], b[3]]], { padding: 80, maxZoom: 16, duration: 800 }); }
     bus.emit('feature:select', { ds, props }); writeHash();
   }
@@ -85,6 +87,12 @@ async function main() {
     map.addLayer({ id: 'hl-line', type: 'line', source: 'hl-sel', paint: { 'line-color': '#ff3b30', 'line-width': 3 } });
     map.addLayer({ id: 'hl-hover', type: 'line', source: 'hl-hover', paint: { 'line-color': '#111', 'line-width': 2.2, 'line-opacity': 0.8 } });
     await buildIndex();
+    wireBuffer({ map, cat });
+    const chome = byId('chome');
+    if (chome?.url) wireJump({ map, url: absUrl(chome.url), onTown: (geometry) => {
+      clearSelection();
+      if (geometry) { if (chome && !on.has('chome')) toggle(chome, true); map.getSource('hl-sel')?.setData({ type: 'FeatureCollection', features: [{ type: 'Feature', geometry, properties: {} }] }); }
+    } });
     const want = (hs.l ? hs.l.split(',') : cat.datasets.filter((d) => d.default).map((d) => d.id));
     want.forEach((id) => { const ds = byId(id); if (ds) toggle(ds, true); });
     if (!hs.l && !want.length) { const ds = byId('minka'); if (ds) toggle(ds, true); }

@@ -75,6 +75,11 @@
    "order": 2
   },
   {
+   "id": "life",
+   "title": "暮らし・施設",
+   "order": 3
+  },
+  {
    "id": "admin",
    "title": "行政界",
    "order": 9

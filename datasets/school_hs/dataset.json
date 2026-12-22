@@ -1,0 +1,58 @@
+{
+ "id": "school_hs",
+ "order": 42,
+ "theme": "life",
+ "title": "高等学校（福井県）",
+ "short": "高等学校",
+ "description": "福井県内の高等学校の位置（37か所）。交通事故マップの「学校・病院を重ねる」と共通のデータです。",
+ "provider": "国土交通省（国土数値情報）を加工",
+ "license": "国土数値情報の利用規約に従う",
+ "source": {
+  "name": "国土数値情報「学校データ」（P29、令和3年度）",
+  "url": "https://nlftp.mlit.go.jp/ksj/"
+ },
+ "version": "v1",
+ "updated": "2026-12-22",
+ "tags": [
+  "高等学校",
+  "施設"
+ ],
+ "type": "geojson",
+ "input": {
+  "path": "sources/fac_school_hs.geojson"
+ },
+ "fields": [
+  {
+   "key": "name",
+   "label": "名称"
+  },
+  {
+   "key": "kind",
+   "label": "種別"
+  }
+ ],
+ "display": {
+  "geometry": "point",
+  "title": "{name}",
+  "subtitle": "高等学校",
+  "style": {
+   "circle": {
+    "color": "#7b4fb5",
+    "radius": 5.5,
+    "stroke": "#ffffff"
+   }
+  },
+  "popupFields": [
+   "name",
+   "kind"
+  ],
+  "search": [
+   "name"
+  ],
+  "hover": true,
+  "minzoom": 8
+ },
+ "caveats": [
+  "国土数値情報のため、最新の状況と異なる場合があります（学校は令和3年度、医療機関は令和2年度）。位置は施設の代表点です。"
+ ]
+}

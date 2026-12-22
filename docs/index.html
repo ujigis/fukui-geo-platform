@@ -10,7 +10,7 @@
 <meta property="og:description" content="福井県の地理空間情報を重ねて見るWebGIS。">
 <meta property="og:locale" content="ja_JP">
 <link rel="stylesheet" href="lib/maplibre-gl.css?v=5.24.1">
-<link rel="stylesheet" href="css/app.css?v=1">
+<link rel="stylesheet" href="css/app.css?v=3">
 </head>
 <body>
 <div id="app">
@@ -30,11 +30,22 @@
         <ul id="qres" hidden></ul>
       </div>
     </section>
+    <section class="jump">
+      <h2>市町・町丁字へ移動</h2>
+      <select id="jumpCity" aria-label="市町" disabled><option value="">市町を選ぶ</option></select>
+      <select id="jumpTown" aria-label="町丁・字" disabled><option value="">町丁・字を選ぶ</option></select>
+    </section>
     <section>
       <h2>背景地図</h2>
       <select id="basemap" aria-label="背景地図"></select>
     </section>
     <div id="layers"></div>
+    <section class="buf">
+      <h2>施設からの距離圏</h2>
+      <label class="chk"><input type="checkbox" id="buf500"><i class="fd" style="background:#f08c00"></i>各施設から500m圏</label>
+      <label class="chk"><input type="checkbox" id="buf1000"><i class="fd" style="background:#2b7bba"></i>各施設から1km圏</label>
+      <p class="note">「暮らし・施設」で表示している施設（学校・病院など）が対象です。ズーム10以上で表示します。距離は直線距離で、重なる部分は1つにまとめ、いまの地図範囲の分だけ作ります。</p>
+    </section>
     <section id="appsSec" hidden>
       <h2>関連するマップ</h2>
       <ul class="apps" id="apps"></ul>
@@ -53,6 +64,7 @@
 <dialog id="dlg"><div id="dlgBody"></div><form method="dialog"><button>閉じる</button></form></dialog>
 <script src="lib/maplibre-gl.js?v=5.24.1"></script>
 <script src="lib/pmtiles.js"></script>
-<script type="module" src="js/main.js?v=1"></script>
+<script src="lib/polygon-clipping.umd.min.js"></script>
+<script type="module" src="js/main.js?v=3"></script>
 </body>
 </html>

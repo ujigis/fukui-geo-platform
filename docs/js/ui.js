@@ -1,4 +1,4 @@
-import { h, fmtValue, tpl, esc } from './util.js';
+import { h, fmtValue, tpl, esc, bboxOf } from './util.js';
 import { swatch, legendItems } from './layers.js';
 
 const $ = (id) => document.getElementById(id);
@@ -60,17 +60,19 @@ export function setChecked(ds, on) {
 }
 
 // ---- 地物の詳細カード ----
-export function showDetail(ds, props, close) {
+export function showDetail(ds, props, close, geometry) {
   const d = ds.display || {}, box = $('detail'); box.textContent = '';
   const rows = (d.popupFields || []).filter((k) => props[k] != null && props[k] !== '').map((k) => {
     const f = (ds.fields || []).find((x) => x.key === k) || { key: k, label: k };
-    return h('tr', {}, h('th', {}, f.label || k), h('td', {}, fmtValue(props[k], f)));
+    const v = props[k], isUrl = f.type === 'link' && /^https?:\/\//.test(String(v));
+    return h('tr', {}, h('th', {}, f.label || k), h('td', {}, isUrl ? h('a', { href: v, target: '_blank', rel: 'noopener noreferrer' }, f.linkText || '開く') : fmtValue(v, f)));
   });
   box.append(...[
     h('button', { class: 'x', type: 'button', 'aria-label': '閉じる', onclick: close }, '×'),
     h('h3', {}, tpl(d.title, props) || ds.title),
     h('p', { class: 'ds-name' }, [tpl(d.subtitle, props), ds.short || ds.title].filter(Boolean).join('　／　')),
     rows.length ? h('table', {}, h('tbody', {}, rows)) : null,
+    geoLinks(geometry),
     ds.caveats?.length ? h('div', { class: 'cav' }, ds.caveats[0]) : null,
     h('p', { style: 'margin:8px 0 0' }, h('button', { type: 'button', class: 'ib', style: 'color:var(--acc)', onclick: () => dialog(infoNode(ds)) }, 'このデータの出典・注意点 ›'))].filter(Boolean));
   box.hidden = false;
@@ -117,4 +119,14 @@ export function wireSearch(getIndex, pick) {
   });
   q.addEventListener('keydown', (e) => { if (e.key === 'Enter') { const li = ul.querySelector('li'); li?.click(); } if (e.key === 'Escape') close(); });
   document.addEventListener('click', (e) => { if (!e.target.closest('.search')) close(); });
+}
+
+// Google マップ／ストリートビューへのジャンプ（地物の中心の位置で開く。新しいタブ）
+function geoLinks(geometry) {
+  if (!geometry?.coordinates) return null;
+  const b = bboxOf(geometry), lng = ((b[0] + b[2]) / 2).toFixed(6), lat = ((b[1] + b[3]) / 2).toFixed(6);
+  const a = (label, href) => h('a', { class: 'gl', href, target: '_blank', rel: 'noopener noreferrer' }, label);
+  return h('div', { class: 'gls' },
+    a('Googleマップ', `https://www.google.com/maps/search/?api=1&query=${lat},${lng}`),
+    a('ストリートビュー', `https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${lat},${lng}`));
 }

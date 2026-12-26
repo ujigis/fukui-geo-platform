@@ -50,9 +50,27 @@ function dsRow(ds, cb) {
   const op = h('input', { type: 'range', min: 0, max: 100, value: 100, 'aria-label': '濃さ' });
   op.addEventListener('input', () => cb.opacity(ds, op.value / 100));
   const lg = legendItems(ds);
-  const ext = h('div', { class: 'ds-ext', hidden: true }, h('label', {}, '濃さ ', op),
+  const pick = ds.display?.picker ? h('div', { class: 'ds-pick' }, h('select', { 'aria-label': ds.title + 'の地区を選ぶ', disabled: true }, h('option', { value: '' }, '読み込み中…'))) : null;
+  const ext = h('div', { class: 'ds-ext', hidden: true }, h('label', {}, '濃さ ', op), pick,
     lg.length ? h('div', { class: 'lg' }, lg.map((it) => { const s = h('i', { class: 'sw' + (it.dash ? ' dash line' : '') }); if (it.dash) s.style.borderColor = it.color; else s.style.background = it.color; return h('span', {}, s, it.label); })) : null);
   return h('div', { class: 'ds', 'data-id': ds.id }, row, ext);
+}
+// 地区の選択リスト（市町ごとにまとめて表示。選ぶとその地区へ移動して詳細を表示）
+export function fillPicker(ds, items, onPick) {
+  const sel = document.querySelector(`.ds[data-id="${ds.id}"] .ds-pick select`); if (!sel) return;
+  const label = ds.display.picker.label || '地区を選ぶ';
+  sel.textContent = ''; sel.append(h('option', { value: '' }, label));
+  const groups = new Map();
+  items.forEach((r, i) => { const g = r.props[ds.display.picker.group] || ''; if (!groups.has(g)) groups.set(g, []); groups.get(g).push({ r, i }); });
+  const order = ds.display.picker.order || [];
+  const keys = [...groups.keys()].sort((a, b) => { const x = order.indexOf(a), y = order.indexOf(b); return (x < 0 ? 999 : x) - (y < 0 ? 999 : y) || a.localeCompare(b, 'ja'); });
+  for (const k of keys) {
+    const og = h('optgroup', { label: k + '（' + groups.get(k).length + '）' });
+    groups.get(k).sort((p, q) => String(p.r.label).localeCompare(String(q.r.label), 'ja')).forEach(({ r, i }) => og.append(h('option', { value: String(i) }, r.label)));
+    sel.append(og);
+  }
+  sel.disabled = false;
+  sel.addEventListener('change', () => { if (sel.value === '') return; onPick(items[Number(sel.value)]); });
 }
 export function setChecked(ds, on) {
   const c = document.querySelector(`input[data-ds="${ds.id}"]`); if (!c) return;

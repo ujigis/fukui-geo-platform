@@ -240,7 +240,7 @@
      "alias",
      "address"
     ],
-    "hover": true,
+    "picker": {"label": "地区を選んで表示", "group": "city", "order": ["福井市", "敦賀市", "小浜市", "大野市", "勝山市", "鯖江市", "あわら市", "越前市", "坂井市", "永平寺町", "池田町", "南越前町", "越前町", "美浜町", "高浜町", "おおい町", "若狭町"]}, "hover": true,
     "photo": {
      "src": "photo_s",
      "href": "photo_url",

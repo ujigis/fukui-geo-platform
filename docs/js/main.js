@@ -4,7 +4,7 @@ import { ensureLayer, setVisible, setOpacity, hitLayers } from './layers.js';
 import { wireJump } from './jump.js?v=2';
 import { wireBuffer } from './buffer.js?v=1';
 import { wireLabels } from './labels.js?v=2';
-import { buildPanel, setChecked, showDetail, hideDetail, wireSearch } from './ui.js';
+import { buildPanel, setChecked, showDetail, hideDetail, wireSearch, fillPicker } from './ui.js?v=2';
 import { bboxOf, absUrl, debounce, tpl } from './util.js';
 
 const hashGet = () => Object.fromEntries(new URLSearchParams(location.hash.slice(1)));
@@ -88,6 +88,7 @@ async function main() {
     map.addLayer({ id: 'hl-line', type: 'line', source: 'hl-sel', paint: { 'line-color': '#ff3b30', 'line-width': 3 } });
     map.addLayer({ id: 'hl-hover', type: 'line', source: 'hl-hover', paint: { 'line-color': '#111', 'line-width': 2.2, 'line-opacity': 0.8 } });
     await buildIndex();
+    cat.datasets.filter((d) => d.display?.picker).forEach((d) => fillPicker(d, searchIndex.filter((r) => r.ds === d), (r) => { if (!on.has(d.id)) toggle(d, true); select(r.ds, r.props, r.geometry, true); }));
     wireBuffer({ map, cat });
     wireLabels({ map, cat });
     const chome = byId('chome');
